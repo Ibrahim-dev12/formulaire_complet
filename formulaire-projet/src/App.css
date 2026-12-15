@@ -1,0 +1,91 @@
+.App {
+  font-family: sans-serif;
+  text-align: center;
+  background-color: #30cfd0;
+  background-image: linear-gradient(0deg, #30cfd0 0%, #330867 100%);
+  border-radius: 20px;
+  margin: 20px;
+}
+div {
+  margin: 50px;
+  padding: 20px;
+}
+input {
+  margin: 20px;
+  border-radius: 20px ;
+  padding: 10px;
+}
+body{
+  background-image: linear-gradient(120deg, #e0c3fc 50%, #8ec5fc 50%);
+
+}
+form {
+  border: radius 20%;
+  padding: 20px;
+  margin:5px;
+}
+h1 {
+  padding: 10px;
+  font-size: 25px;
+}
+button {
+  border-radius: 15px;
+  padding: 10px;
+  margin: 10px;
+  cursor: pointer;
+  width: 150px;
+  background-color: beige;
+  transition: all 1.5 ease;
+  box-shadow:6px 20px 25px rgba(0, 0, 0, 0.5);
+}
+button:hover {
+  color: magenta;
+  background-color: aquamarine;
+  transform: translateY(-1px) Scale(1.1);
+}
+textarea{
+  margin:1px;
+  padding:20px;
+  border-radius: 15px;
+
+}
+
+.message-card {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px auto;
+  max-width: 500px;
+  text-align: left;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.message-card h3 {
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.message-card p {
+  margin: 8px 0;
+  color: #333;
+}table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #2563eb;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
