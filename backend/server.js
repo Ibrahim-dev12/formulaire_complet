@@ -78,11 +78,6 @@ app.get("/messages", (req, res) => {
 
 console.log("VERSION EXPRESS :", require("express/package.json").version);
 
-console.log("ROUTES :", app.router.stack.map(r => ({
-  path: r.route?.path,
-  methods: r.route?.methods
-})));
-
 // Route pour supprimer un message
 app.delete("/messages/:id", (req, res) => {
   const id = req.params.id;
@@ -109,8 +104,65 @@ app.delete("/messages/:id", (req, res) => {
   });
 });
 
+
+// Route pour modifier un message
+app.put("/messages/:id", (req, res) => {
+  const id = req.params.id;
+  const { nom, email, message } = req.body;
+
+  // Vérification des champs
+  if (!nom || !email || !message) {
+    return res.status(400).json({
+      message: "Tous les champs sont obligatoires."
+    });
+  }
+
+  // Vérifier si le message existe
+  const verification = "SELECT id FROM messages WHERE id = ?";
+
+  db.query(verification, [id], (err, results) => {
+    if (err) {
+      console.error("ERREUR MYSQL :", err);
+      return res.status(500).json({
+        message: "Erreur lors de la vérification."
+      });
+    }
+
+    if (results.length === 0) {
+      return res.status(404).json({
+        message: "Message introuvable."
+      });
+    }
+
+    // Requête SQL de modification
+    const sql = `
+      UPDATE messages
+      SET nom = ?, email = ?, message = ?
+      WHERE id = ?
+    `;
+
+    db.query(sql, [nom, email, message, id], (err) => {
+      if (err) {
+        console.error("ERREUR MYSQL :", err);
+        return res.status(500).json({
+          message: "Erreur lors de la modification."
+        });
+      }
+
+      res.status(200).json({
+        message: "Message modifié avec succès !"
+      });
+    });
+  });
+});
+
 // Démarrage du serveur
 const PORT = process.env.PORT || 5000;
+
+console.log("ROUTES :", app.router.stack.map(r => ({
+  path: r.route?.path,
+  methods: r.route?.methods
+})));
 
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur http://localhost:${PORT}`);

@@ -1,8 +1,7 @@
 .App {
   font-family: sans-serif;
   text-align: center;
-  background-color: #30cfd0;
-  background-image: linear-gradient(0deg, #30cfd0 0%, #330867 100%);
+  background-color: #F5F3FF;
   border-radius: 20px;
   margin: 20px;
 }
@@ -12,21 +11,28 @@ div {
 }
 input {
   margin: 20px;
-  border-radius: 20px ;
+  border-radius: 50px #DDD6FE;
   padding: 10px;
 }
+input::placeholder {
+  color: #94A3B8;
+}
 body{
-  background-image: linear-gradient(120deg, #e0c3fc 50%, #8ec5fc 50%);
-
+  background-color:aliceblue;
 }
 form {
-  border: radius 20%;
-  padding: 20px;
+  border-radius: 20px;
+  pnadding: 20px;
   margin:5px;
+  width: auto;
+  background-color:#FFFFFF;
+  text-decoration:	#334155;
 }
 h1 {
   padding: 10px;
   font-size: 25px;
+  color: #5B21B6;
+  background-color: #EDE9FE;
 }
 button {
   border-radius: 15px;
@@ -34,58 +40,118 @@ button {
   margin: 10px;
   cursor: pointer;
   width: 150px;
-  background-color: beige;
-  transition: all 1.5 ease;
+  background-color:#6D28D9;
+  transition: 0.2s ease;
   box-shadow:6px 20px 25px rgba(0, 0, 0, 0.5);
 }
 button:hover {
-  color: magenta;
+  color: #5B21B6;
   background-color: aquamarine;
-  transform: translateY(-1px) Scale(1.1);
+  transform:  Scale(1.2);
 }
 textarea{
   margin:1px;
   padding:20px;
   border-radius: 15px;
-
+}
+textarea::placeholder {
+  color: #94A3B8;
 }
 
-.message-card {
-  background-color: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 15px;
-  margin: 15px auto;
-  max-width: 500px;
-  text-align: left;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+.Apps {
+  background-color: #ECFDF5;
+  border-radius: 20px;
+  padding: 20px;
 }
 
-.message-card h3 {
-  color: #2563eb;
-  margin-bottom: 10px;
+/* Conteneur des icônes */
+.actions {
+  white-space: nowrap;
 }
 
-.message-card p {
-  margin: 8px 0;
-  color: #333;
-}table {
+/* Apparence des icônes */
+.icon-button {
+  background: transparent;
+  border-radius: 15%;
+  padding: 5px 5px;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+/* Icône modifier */
+.icon-button.edit {
+  color: #2563EB;
+}
+
+/* Icône supprimer */
+.icon-button.delete {
+  color: #DC2626;
+}
+
+/* Animation au survol */
+.icon-button:hover {
+  transform: scale(1.2);
+}
+
+/*Icône voir */
+.icon-button.view {
+  color: #047857;;
+}
+
+/* TABLEAU BLANC */
+.Apps table {
   width: 100%;
+  background-color: #FFFFFF;
   border-collapse: collapse;
-  margin-top: 20px;
 }
 
-th, td {
-  border: 1px solid #ccc;
-  padding: 12px;
-  text-align: left;
+/* EN-TÊTE VERT */
+.Apps thead {
+  background-color: #047857;
+  color: #FFFFFF;
 }
 
-th {
-  background-color: #2563eb;
-  color: white;
+/* CELLULES */
+.Apps th {
+  color: #FFFFFF;
+  padding: 15px;
 }
 
-tr:nth-child(even) {
-  background-color: #f2f2f2;
+.Apps td {
+  color: #334155;
+  padding: 13px;
+  border-bottom: 1px solid #A7F3D0;
+}
+
+/* SURVOL */
+.Apps tbody tr:hover {
+  background-color: #F0FDF4;
+}
+
+.btn-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-supprimer {
+  background-color: #28d978 !important;
+  color: white !important;
+  border-radius: 15px !important;
+  padding: 10px 20px !important;
+  transition: transform 0.2s ease !important;
+}
+.btn-supprimer:hover {
+  transform: scale(1.1) !important;
+}
+.btn-annuler {
+  background-color: #26a2dc !important;
+  color: white !important;
+  border-radius: 15px !important;
+  padding: 10px 20px !important;
+  transition: transform 0.2s ease !important;
+}
+.btn-annuler:hover {
+  transform: scale(1.1) !important;
 }
